@@ -200,6 +200,22 @@ footer{text-align:center;color:var(--mute);font:13px var(--mono);padding:0 16px 
 <p class="note" id="fn">Or email me directly: <a href="mailto:ryanabynoe@gmail.com">ryanabynoe@gmail.com</a></p>
 </form></div>
 </section>
+<style>
+.vc{max-width:880px;margin:0 auto 26px;padding:0 16px}
+.vc .term{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;padding:16px 20px;border-color:rgba(62,230,138,.35)}
+.vc .live{display:inline-flex;align-items:center;gap:8px;font:700 12px var(--mono);color:var(--gr);padding:5px 10px;border:1px solid rgba(74,222,128,.35);border-radius:6px;background:rgba(74,222,128,.07)}
+.vc .live b{width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);animation:pulse 1.6s infinite}
+.vc .live.off{color:var(--mute);border-color:var(--line);background:none}.vc .live.off b{background:var(--mute);box-shadow:none;animation:none}
+.vc .ev{font:13px var(--mono);color:var(--mute);line-height:1.5}.vc .ev em{color:var(--ink);font-style:normal}
+.vc .num{text-align:right}.vc .num small{display:block;font:12px var(--mono);color:var(--mute)}
+.digits{display:inline-flex;gap:3px;margin-top:4px}.digits span{width:22px;height:32px;display:grid;place-items:center;font:700 20px var(--mono);color:var(--cy);background:#03100a;border:1px solid var(--line);border-radius:5px;text-shadow:0 0 8px rgba(62,230,138,.6)}
+@media(max-width:600px){.vc .term{grid-template-columns:1fr;text-align:center;gap:10px}.vc .num{text-align:center}.vc .live{justify-self:center}.digits span{width:20px;height:30px;font-size:18px}}
+</style>
+<div class="vc" aria-live="polite"><div class="term">
+<span class="live" id="vcLive"><b></b>LIVE</span>
+<div class="ev">Event 4624 · <em>successful visit</em> logged<br><span id="vcYou">Checking the access log…</span></div>
+<div class="num"><small>Total visitors</small><div class="digits" id="vcNum"></div></div>
+</div></div>
 <footer>© <span id="yr"></span> Ryan Bynoe · Built with HTML, CSS and JavaScript · Hosted on GitHub Pages</footer>
 
 <script>
@@ -326,6 +342,22 @@ document.getElementById('ct').innerHTML=one;
 document.getElementById('sc').textContent=certs.length;
 document.getElementById('sp').textContent=projects.filter(p=>!p.wip).length;
 document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* ---------- visitor counter: one count per browser session ---------- */
+{
+const KEY='ryanbynoe-github-io-visits',API='https://countapi.mileshilliard.com/api/v1/';
+const box=document.getElementById('vcNum'),you=document.getElementById('vcYou'),live=document.getElementById('vcLive');
+const show=n=>{box.innerHTML=String(n).padStart(6,'0').split('').map(d=>'<span>'+d+'</span>').join('')};
+box.innerHTML='------'.split('').map(d=>'<span>'+d+'</span>').join('');
+let seen=null;try{seen=sessionStorage.getItem('vc-n')}catch(e){}
+fetch(API+(seen?'get/':'hit/')+KEY).then(r=>r.json()).then(d=>{
+const total=parseInt(d.value,10);if(!Number.isFinite(total))throw 0;
+const mine=seen?parseInt(seen,10):total;try{sessionStorage.setItem('vc-n',mine)}catch(e){}
+you.textContent='You are visitor #'+mine.toLocaleString();
+if(still){show(total);return}
+let n=Math.max(0,total-40),t=setInterval(()=>{n++;show(n);if(n>=total)clearInterval(t)},25);
+}).catch(()=>{live.classList.add('off');live.lastChild.textContent='OFFLINE';you.textContent='Counter unavailable right now'});
+}
 
 /* ---------- contact: opens the visitor's email app with the message filled in ---------- */
 const msg=document.getElementById('msg'),mc=document.getElementById('mc');
