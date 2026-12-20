@@ -26,6 +26,10 @@ section{max-width:1180px;margin:0 auto;padding:64px 24px 24px 96px}
 @media(max-width:760px){section{padding:56px 16px 20px}body{padding-bottom:70px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
+/* keep the avatar a true circle (Safari stretches grid items past aspect-ratio) */
+.avatar{align-self:center;height:min(300px,70vw);box-sizing:border-box}
+.face{aspect-ratio:1;height:auto}
+@media(max-width:760px){.avatar{height:200px}}
 /* phone polish */
 @media(max-width:760px){
 html,body{overflow-x:clip}
