@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ryan Bynoe | Portfolio</title>
 <meta name="claude:search" content="A dark, terminal-styled personal portfolio for an IT engineer working in endpoint management, identity and security operations. Visitors click through a command-line style job list, browse tech stack windows, filter lab projects, read writeups, see certifications and send a message. Behind it a faint SIEM log feed scrolls, with a scan beam and red and amber detection hits. Also called a resume site or developer portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +25,17 @@ section{max-width:1180px;margin:0 auto;padding:64px 24px 24px 96px}
 .tag{display:inline-block;font:12px var(--mono);padding:3px 9px;border-radius:6px;background:rgba(62,230,138,.1);color:var(--cy);border:1px solid rgba(62,230,138,.25)}
 @media(max-width:760px){section{padding:56px 16px 20px}body{padding-bottom:70px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* phone polish */
+@media(max-width:760px){
+html,body{overflow-x:clip}
+.dock{width:100%;padding:0 0 env(safe-area-inset-bottom)}
+.dock a{min-width:0;height:52px}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+#stars{opacity:.4}
+.card .thumb,.card.big .thumb{height:76px}
+.thumb svg{width:40px;height:40px}
+}
 </style>
 </head>
 <body>
