@@ -230,25 +230,29 @@ navs.forEach(a=>{const el=document.getElementById(a.dataset.s);if(el)secObs.obse
 /* ---------- experience ---------- */
 const jobs=[
 {y:'2026-Now',co:'OneDigital',t:'Senior IT Engineer',k:'it',loc:'Atlanta area · Hybrid AD + Entra ID',roles:[{r:'Senior IT Engineer',d:'Sep 2026 - Present',b:[
-'Manage Windows endpoints in Microsoft Intune across a hybrid on-prem Active Directory and Entra ID environment.',
-'Found a large group of Intune devices that couldn\'t connect to office Wi-Fi, traced the cause in Event Viewer to an expired certificate, worked with Engineering on the fix, then bulk-synced the affected devices.',
-'Investigated unusual SharePoint activity using Purview audit search, KQL in Defender, and Entra sign-in and audit logs, built a timeline of findings, and escalated to the security team.']}]},
+'Supported company laptops and user accounts for office and remote staff in a mixed on-premises and cloud Microsoft environment (Active Directory, Entra ID, and Intune)',
+'Restored office Wi-Fi for a large group of laptops by using Event Viewer and Intune to trace the outage to an expired security certificate, working with Engineering on the fix, and pushing the update to every affected device',
+'Investigated unusual activity on a company SharePoint site by reviewing Purview audit records, Defender (KQL) searches, and Entra sign-in logs, then built a timeline of findings for the security team to confirm']}]},
 {y:'2026',co:'Protomiq',t:'IT Support Specialist',k:'it',loc:'Atlanta, GA · formerly TradePending',roles:[{r:'IT Support Specialist',d:'Apr 2026 - Sep 2026',b:[
-'Investigated suspicious account activity in Entra ID sign-in logs, then reset passwords, revoked sessions, and required MFA re-registration for affected users.',
-'Locked down email for the new protomiq.com domain by setting up SPF, DKIM, and DMARC records, including HubSpot sender alignment and domain verification for KnowBe4 phishing training.',
-'Rolled out MFA and passkeys and managed SSO across a hybrid Entra ID and JumpCloud setup, and limited access to the company Claude AI instance to users who signed the AI use policy.']}]},
+'Ran day-to-day IT and security for about 180 office and remote employees across Microsoft 365, Entra ID, Intune, JumpCloud, and FortiGate',
+'Protected employee accounts by reviewing Entra ID sign-in logs for suspicious logins, then resetting passwords, signing users out of every session, and requiring a new MFA setup',
+'Reduced the risk of fake emails sent in the company name by setting up SPF, DKIM, and DMARC email security records for the new protomiq.com domain, including HubSpot and KnowBe4 phishing training',
+'Made sign-ins safer and simpler by rolling out MFA, passkeys, and single sign-on (SSO) through Entra ID and JumpCloud, and limited the company AI tool to employees who signed the AI use policy']}]},
 {y:'2025-2026',co:'Altium Packaging',t:'Information Security Specialist',k:'sec',loc:'Part-time security role alongside Information Analyst',roles:[{r:'Information Security Specialist',d:'Jun 2025 - Apr 2026',b:[
-'Mapped company controls to NIST 800-53 and NIST CSF 2.0.',
-'Ran third-party risk vendor intake in Okta and built an inventory of Okta Workflows.',
-'Worked on AuditBoard and CrowdStrike integrations and a CrowdStrike dashboard.']}]},
+'Supported the information security team part-time with compliance, vendor risk, and identity work alongside the Information Analyst role',
+'Mapped company security controls to the NIST 800-53 and NIST CSF 2.0 frameworks so the team could see where controls fell short',
+'Screened new vendors for security risk by running third-party risk management (TPRM) intake in Okta and keeping an inventory of Okta Workflows',
+'Helped connect AuditBoard and CrowdStrike and built a CrowdStrike dashboard so security status could be tracked in one place']}]},
 {y:'2022-2026',co:'Altium Packaging',t:'Information Analyst',k:'it',loc:'Primary role, four years',roles:[{r:'Information Analyst',d:'Apr 2022 - Apr 2026',b:[
-'Built Power BI dashboards that business teams used to track performance.',
-'Supported Oracle ERP users and processes.',
-'Mentored junior analysts.']}]},
+'Turned business data into reports and supported Oracle ERP users at a packaging manufacturer',
+'Built Power BI dashboards from Excel and SharePoint data that tracked orders on hold, showing leaders which regions were hit hardest',
+'Worked with the automation team to build a UiPath bot that created work orders automatically, cutting the time staff spent entering them by hand',
+'Trained staff on Oracle JD Edwards ERP, wrote process documentation, and mentored junior analysts to support new plant launches']}]},
 {y:'2025',co:'LOG(N) Pacific',t:'Cybersecurity Support Engineer Intern',k:'sec',loc:'Remote internship',roles:[{r:'Cybersecurity Support Engineer Intern',d:'Jan 2025 - Jun 2025',b:[
-'Triaged Microsoft Sentinel alerts and wrote KQL queries mapped to MITRE ATT&CK.',
-'Ran Tenable scans against DISA STIGs on Azure VMs and remediated the findings.',
-'Hunted threats in Microsoft Defender for Endpoint and hardened network security groups.']}]}
+'Supported security monitoring and vulnerability management for Microsoft Azure systems in a remote cybersecurity internship',
+'Reviewed security alerts in Microsoft Sentinel and wrote KQL searches mapped to MITRE ATT&CK to decide which alerts were real threats',
+'Scanned Azure virtual machines with Tenable against DISA STIG security standards and fixed the issues the scans found',
+'Hunted for threats in Microsoft Defender for Endpoint and tightened Azure network security group (NSG) rules to block traffic that was not needed']}]}
 ];
 const xf=[['all','All'],['it','IT'],['sec','Security']];let xk='all',sel=0;
 const jl=document.getElementById('jobs'),dt=document.getElementById('detail'),xpf=document.getElementById('xpf');
