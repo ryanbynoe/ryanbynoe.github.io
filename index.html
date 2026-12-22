@@ -307,7 +307,8 @@ laptop:'<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>'
 target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'
 };
 const projects=[
-{n:'Honeytoken Detection Lab',c:'sec',i:'shield',f:1,d:'Planted a decoy admin account in Active Directory and wrote custom Wazuh rules that fire a high-severity alert the moment anyone tries it. The writeup covers what broke during the build and how I fixed it.',t:['Wazuh','Active Directory','Server 2025','Kali'],u:GH+'honeytoken-detection-lab'},
+{n:'AD Attack & Detection Lab',c:'sec',i:'target',f:1,d:'Ran eight Active Directory attacks from Kali, caught each one in Wazuh, and wrote a custom detection rule wherever the default ruleset missed. Every technique maps to MITRE ATT&CK with the Event IDs, the rule, and the alert screenshot.',t:['Wazuh','MITRE ATT&CK','Active Directory','Kali'],u:GH+'ad-attack-detection'},
+{n:'Honeytoken Detection Lab',c:'sec',i:'shield',d:'Planted a decoy admin account in Active Directory and wrote custom Wazuh rules that fire a high-severity alert the moment anyone tries it. The writeup covers what broke during the build and how I fixed it.',t:['Wazuh','Active Directory','Server 2025','Kali'],u:GH+'honeytoken-detection-lab'},
 {n:'Hybrid Identity Infrastructure',c:'id',i:'id',d:'Synced 750+ on-prem Active Directory users to Microsoft Entra ID with Azure AD Connect and Password Hash Sync, with single sign-on to cloud apps.',t:['Entra ID','Azure AD Connect','PowerShell','Group Policy'],u:GH+'hybrid-identity-iam'},
 {n:'SOC Cybersecurity Lab',c:'sec',i:'radar',d:'Security operations lab with a SIEM, an AD domain, Windows endpoints and an attacker VM. Alerts on SSH brute-force attempts across a 5-system network.',t:['Sentinel','Wazuh','KQL','Defender'],u:GH+'soc-cybersecurity-lab'},
 {n:'Threat Hunt: TOR Detection',c:'sec',i:'search',d:'Hunted down unauthorized TOR browser use on an endpoint with EDR data and KQL, then documented the timeline and response.',t:['Defender for Endpoint','KQL','MITRE ATT&CK'],u:GH+'threat-hunting-scenario-tor'},
@@ -324,6 +325,7 @@ drawProj();
 
 /* ---------- writeups ---------- */
 const writeups=[
+['AD Attack & Detection Lab','8 ATT&CK techniques · attack from Kali · custom Wazuh rules · alert screenshots',GH+'ad-attack-detection'],
 ['Honeytoken Detection Lab','Decoy account · custom Wazuh rules · what broke and how I fixed it',GH+'honeytoken-detection-lab'],
 ['Threat Hunt: TOR Detection','EDR timeline · KQL queries · IoCs · response steps',GH+'threat-hunting-scenario-tor'],
 ['Vulnerability Management Program','STIG scans · remediation · rescan results',GH+'vulnerability-management-program'],
